@@ -1,10 +1,14 @@
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.Random;
+import java.util.Locale;
 
 // Los in deze klasse alle foutmeldingen op door (abstracte) klassen met variabelen en methodes te maken en een interface met methodes (en soms een import).
 public class PokemonGymImpl implements PokemonGym {
 
 
-    List<Pokemon> pokemons;
+    private List<Pokemon> pokemons;
 
     public PokemonGymImpl(List<Pokemon> pokemons) {
         this.pokemons = pokemons;
@@ -202,7 +206,7 @@ public class PokemonGymImpl implements PokemonGym {
         switch (gymPokemon.getType()) {
             case "fire" -> {
                 fire = new FirePokemon(gymPokemon.getName(), gymPokemon.getLevel(), gymPokemon.getHp(), gymPokemon.getFood(), gymPokemon.getSound());
-                String attack = fire.getAttacks().get(randomAttackByGymOwner());
+                String attack = (String) fire.getAttacks().get(randomAttackByGymOwner());
                 switch (attack) {
                     case "inferno" -> fire.inferno(gymPokemon, pokemon);
                     case "pyroBall" -> fire.pyroBall(gymPokemon, pokemon);
@@ -212,7 +216,7 @@ public class PokemonGymImpl implements PokemonGym {
             }
             case "water" -> {
                 water = new WaterPokemon(gymPokemon.getName(), gymPokemon.getLevel(), gymPokemon.getHp(), gymPokemon.getFood(), gymPokemon.getSound());
-                String attack = water.getAttacks().get(randomAttackByGymOwner());
+                String attack = (String) water.getAttacks().get(randomAttackByGymOwner());
                 switch (attack) {
                     case "surf" -> water.surf(gymPokemon, pokemon);
                     case "hydroPump" -> water.hydroPump(gymPokemon, pokemon);
@@ -222,7 +226,7 @@ public class PokemonGymImpl implements PokemonGym {
             }
             case "grass" -> {
                 grass = new GrassPokemon(gymPokemon.getName(), gymPokemon.getLevel(), gymPokemon.getHp(), gymPokemon.getFood(), gymPokemon.getSound());
-                String attack = grass.getAttacks().get(randomAttackByGymOwner());
+                String attack = (String) grass.getAttacks().get(randomAttackByGymOwner());
                 switch (attack) {
                     case "leafStorm" -> grass.leafStorm(gymPokemon, pokemon);
                     case "solarBeam" -> grass.solarBeam(gymPokemon, pokemon);
@@ -232,7 +236,7 @@ public class PokemonGymImpl implements PokemonGym {
             }
             default -> {
                 electric = new ElectricPokemon(gymPokemon.getName(), gymPokemon.getLevel(), gymPokemon.getHp(), gymPokemon.getFood(), gymPokemon.getSound());
-                String attack = electric.getAttacks().get(randomAttackByGymOwner());
+                String attack = (String) electric.getAttacks().get(randomAttackByGymOwner());
                 switch (attack) {
                     case "thunderPunch" -> electric.thunderPunch(gymPokemon, pokemon);
                     case "electroBall" -> electric.electroBall(gymPokemon, pokemon);
@@ -260,5 +264,4 @@ public class PokemonGymImpl implements PokemonGym {
             fightRound(trainer, gym, pokemon, gymPokemon);
         }
     }
-
 }
