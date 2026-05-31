@@ -1,12 +1,13 @@
 import java.util.List;
 
-abstract class Pokemon {
+public abstract class Pokemon {
 
-    String name;
-    int level;
-    int hp;
-    String food;
-    String sound;
+    private String name;
+    private int level;
+    private int hp;
+    private String food;
+    private String sound;
+    private String type;
 
     public Pokemon(String name, int level, int hp, String food, String sound) {
         this.name = name;
@@ -16,77 +17,42 @@ abstract class Pokemon {
         this.sound = sound;
     }
 
-    public String getType() {
-        return "";
+    public Pokemon(String name, int level, int hp, String food, String sound, String type) {
+        this.name = name;
+        this.level = level;
+        this.hp = hp;
+        this.food = food;
+        this.sound = sound;
+        this.type = type;
     }
 
     public String getName() {
-        return "";
+        return name;
     }
 
     public int getLevel() {
-        return 1;
+        return level;
     }
 
     public int getHp() {
-        return 1;
+        return hp;
+    }
+
+    public void setHp(int hp) {
+        this.hp = hp;
     }
 
     public String getFood() {
-        return "";
+        return food;
     }
 
     public String getSound() {
-        return "";
+        return sound;
     }
 
-    public void pyroBall(Pokemon pokemon, Pokemon gymPokemon) {
+    public String getType() {
+        return type;
     }
 
-    public void fireLash(Pokemon pokemon, Pokemon gymPokemon) {
-    }
 
-    public void flameThrower(Pokemon pokemon, Pokemon gymPokemon) {
-    }
-
-    public void surf(Pokemon pokemon, Pokemon gymPokemon) {
-    }
-
-    public abstract List<String> getAttacks();
-
-    public void rainDance(Pokemon gymPokemon, Pokemon pokemon) {
-    }
-
-    public void hydroCanon(Pokemon gymPokemon, Pokemon pokemon) {
-    }
-
-    public void hydroPump(Pokemon gymPokemon, Pokemon pokemon) {
-    }
-
-    public void voltTackle(Pokemon gymPokemon, Pokemon pokemon) {
-    }
-
-    public void thunder(Pokemon gymPokemon, Pokemon pokemon) {
-    }
-
-    public void electroBall(Pokemon gymPokemon, Pokemon pokemon) {
-    }
-
-    public void thunderPunch(Pokemon gymPokemon, Pokemon pokemon) {
-    }
-
-    public void leafStorm(Pokemon pokemon, Pokemon gymPokemon) {
-    }
-
-    public void solarBeam(Pokemon pokemon, Pokemon gymPokemon) {
-    }
-
-    public void leechSeed(Pokemon pokemon, Pokemon gymPokemon) {
-    }
-
-    public void leaveBlade(Pokemon pokemon, Pokemon gymPokemon) {
-    }
-
-    protected void setHp(int i) {
-    }
 }

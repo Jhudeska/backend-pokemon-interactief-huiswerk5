@@ -10,6 +10,10 @@ public class WaterPokemon extends Pokemon {
         super(name, level, hp, food, sound);
     }
 
+    public WaterPokemon(String name, int level, int hp, String food, String sound, String type) {
+        super(name, level, hp, food, sound, type);
+    }
+
     public void surf(Pokemon name, Pokemon enemy){
         System.out.println(name.getName() + " performed surf attack on " + enemy.getName());
         switch (enemy.getType()) {
@@ -98,9 +102,4 @@ public class WaterPokemon extends Pokemon {
     public List<String> getAttacks() {
         return attacks;
     }
-
-//    @Override
-//    public List<Object> getAttacks() {
-//        return List.of();
-//    }
 }

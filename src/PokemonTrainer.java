@@ -4,9 +4,9 @@ public class PokemonTrainer {
     private String name;
     private List<Pokemon> pokemons;
 
-    public PokemonTrainer(String userA, List<Pokemon> pokemons) {
+    public PokemonTrainer(String name, List<Pokemon> pokemons) {
         this.pokemons = pokemons;
-        this.name = userA;
+        this.name = name;
     }
 
     public String getName() {
